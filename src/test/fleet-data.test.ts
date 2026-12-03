@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_FILTERS, filterVehicles, fleetMetrics, stationMetrics, STATIONS, VEHICLES } from "@/lib/fleet-data";
+import { chargingTimeline, socDistribution } from "@/lib/fleet-analytics";
 
 describe("Demonstration fleet", () => {
   it("contains at least ten unique demonstration vehicles", () => {
@@ -16,14 +17,51 @@ describe("Demonstration fleet", () => {
   });
   it("keeps charging within vehicle and station limits", () => {
     for (const vehicle of VEHICLES) {
-      expect(vehicle.currentChargingKw).toBeLessThanOrEqual(vehicle.maxChargingKw);
-      expect(vehicle.soc).toBeGreaterThanOrEqual(0);
-      expect(vehicle.soc).toBeLessThanOrEqual(100);
-      if (vehicle.charging) expect(vehicle.stationId).not.toBeNull();
+      expect(vehicle.currentChargingPower).toBeLessThanOrEqual(vehicle.maxChargingPower);
+      expect(vehicle.currentSOC).toBeGreaterThanOrEqual(0);
+      expect(vehicle.currentSOC).toBeLessThanOrEqual(100);
+      if (vehicle.chargingStatus === "charging") expect(vehicle.stationId).not.toBeNull();
     }
     for (const station of STATIONS) {
       expect(stationMetrics(station, VEHICLES).loadKw).toBeLessThanOrEqual(station.ratedPowerKw);
       expect(stationMetrics(station, VEHICLES).available).toBeGreaterThanOrEqual(0);
+    }
+  });
+  it("provides all requested engine input fields on every vehicle", () => {
+    const required = ["id", "batteryCapacity", "currentSOC", "targetSOC", "maxChargingPower", "chargingEfficiency", "dischargingEfficiency", "connected", "chargingStatus", "arrivalTime", "departureTime"];
+    for (const vehicle of VEHICLES) {
+      expect(Object.keys(vehicle)).toEqual(expect.arrayContaining(required));
+      expect(vehicle.chargingEfficiency).toBeGreaterThan(0);
+      expect(vehicle.chargingEfficiency).toBeLessThanOrEqual(1);
+      expect(vehicle.dischargingEfficiency).toBeGreaterThan(0);
+      expect(vehicle.dischargingEfficiency).toBeLessThanOrEqual(1);
+      expect(vehicle.arrivalTime).toMatch(/^\d{2}:\d{2}$/);
+      expect(vehicle.departureTime > vehicle.arrivalTime).toBe(true);
+      expect(vehicle.connected).toBe(vehicle.stationId !== null);
+      if (!vehicle.connected) expect(vehicle.currentChargingPower).toBe(0);
+    }
+  });
+  it("keeps the snapshot connection schedule coherent at 14:00", () => {
+    for (const vehicle of VEHICLES) {
+      expect(vehicle.connected).toBe(vehicle.arrivalTime <= "14:00" && vehicle.departureTime > "14:00");
+    }
+  });
+  it("provides operational status for every station", () => {
+    expect(STATIONS.map((s) => s.operationalStatus)).toEqual(["operational", "operational", "operational", "operational"]);
+  });
+});
+
+describe("Fleet chart data", () => {
+  it("counts all SOC values exactly once, including 100 percent", () => {
+    expect(socDistribution(VEHICLES).map((b) => b.vehicles)).toEqual([1, 3, 2, 3, 3]);
+    expect(socDistribution(VEHICLES).reduce((sum, b) => sum + b.vehicles, 0)).toBe(VEHICLES.length);
+  });
+  it("distinguishes total capacity, consumption and remaining headroom", () => {
+    const timeline = chargingTimeline();
+    expect(timeline.at(-1)).toEqual({ time: "14:00", capacity: 176, consumed: 73.4, remaining: 102.6 });
+    for (const point of timeline) {
+      expect(point.remaining + point.consumed).toBeCloseTo(point.capacity, 6);
+      expect(point.remaining).toBeGreaterThanOrEqual(0);
     }
   });
 });

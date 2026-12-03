@@ -11,4 +11,8 @@
 - [x] Build vehicle table with ID search, connection, charging and SOC filters.
 - [x] Display station connectors and occupancy.
 - [x] Test filter logic, data consistency and desktop/mobile flows.
-- [ ] Confirm remaining station requirements (upload ends at “Occup”).
+- [x] Confirm remaining station requirements.
+- [ ] Complete station power capacity, consumption and operational status.
+- [ ] Add fleet SOC distribution and demonstration charging-power timeline.
+- [ ] Adopt simulation-ready vehicle fields and selectable vehicle detail panel.
+- [ ] Verify selection, charts, filters and data rules across screen sizes.

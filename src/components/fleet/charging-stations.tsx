@@ -22,10 +22,13 @@ export function ChargingStations() {
                 {Array.from({ length: s.connectors }, (_, i) => <div key={i} title={`Connector ${i + 1}: ${i < m.occupied ? "Occupied" : "Available"}`} className={cn("flex h-9 flex-1 items-center justify-center rounded border", i < m.occupied ? "border-teal/40 bg-teal/10 text-teal" : "border-dashed text-muted-foreground")}><PlugZap className="size-4" /></div>)}
               </div>
               <dl className="space-y-2 text-xs">
+                <div className="flex justify-between"><dt className="text-muted-foreground">Operational status</dt><dd className={cn("capitalize", s.operationalStatus === "operational" ? "text-renewable" : "text-warning")}>{s.operationalStatus}</dd></div>
                 <div className="flex justify-between"><dt className="text-muted-foreground">Connectors</dt><dd className="font-mono">{s.connectors} total</dd></div>
                 <div className="flex justify-between"><dt className="text-muted-foreground">Available / occupied</dt><dd className="font-mono"><span className="text-renewable">{m.available}</span> / {m.occupied}</dd></div>
                 <div className="flex justify-between"><dt className="text-muted-foreground">Charging vehicles</dt><dd className="font-mono">{m.charging}</dd></div>
-                <div className="flex justify-between border-t pt-2"><dt className="text-muted-foreground">Charging power</dt><dd className="font-mono text-primary">{m.loadKw} kW</dd></div>
+                <div className="flex justify-between border-t pt-2"><dt className="text-muted-foreground">Maximum power capacity</dt><dd className="font-mono">{s.ratedPowerKw} kW</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Current consumption</dt><dd className="font-mono text-primary">{m.loadKw} kW</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Remaining capacity</dt><dd className="font-mono text-teal">{Math.round((s.ratedPowerKw - m.loadKw) * 10) / 10} kW</dd></div>
               </dl>
             </article>
           );

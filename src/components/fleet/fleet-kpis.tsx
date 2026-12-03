@@ -8,7 +8,7 @@ export function FleetKpis() {
     { label: "Currently connected", value: m.connected, unit: "vehicles", note: `${m.registered - m.connected} disconnected`, icon: Cable },
     { label: "Currently charging", value: m.charging, unit: "vehicles", note: `${m.connected - m.charging} connected & idle`, icon: PlugZap },
     { label: "Installed battery capacity", value: m.batteryKwh, unit: "kWh", note: "All registered vehicles", icon: Battery },
-    { label: "Available charging power", value: m.availablePowerKw, unit: "kW", note: `${m.installedPowerKw} kW rated − ${m.chargingPowerKw} kW in use`, icon: Zap },
+    { label: "Available charging capacity", value: m.installedPowerKw, unit: "kW", note: `${m.chargingPowerKw} kW in use · ${m.availablePowerKw} kW remaining`, icon: Zap },
   ];
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">

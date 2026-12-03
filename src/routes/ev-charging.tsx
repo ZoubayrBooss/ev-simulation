@@ -3,6 +3,7 @@ import { PlaceholderBadge } from "@/components/layout/page-section";
 import { FleetKpis } from "@/components/fleet/fleet-kpis";
 import { VehicleTable } from "@/components/fleet/vehicle-table";
 import { ChargingStations } from "@/components/fleet/charging-stations";
+import { FleetCharts } from "@/components/fleet/fleet-charts";
 
 export const Route = createFileRoute("/ev-charging")({
   head: () => ({
@@ -29,8 +30,9 @@ function FleetDashboard() {
         </div>
         <PlaceholderBadge label="Simulated demo data" />
       </section>
-      <p className="border-l-2 border-warning/50 pl-3 text-xs text-muted-foreground">Static demonstration snapshot · Not measured telemetry or validated simulation output. Available power means unused station-rated capacity, not a vehicle charging allocation.</p>
+      <p className="border-l-2 border-warning/50 pl-3 text-xs text-muted-foreground">Static demonstration snapshot at 14:00 · Not measured telemetry or validated simulation output. Capacity is station-rated; remaining capacity is unused headroom, not a vehicle charging allocation.</p>
       <FleetKpis />
+      <FleetCharts />
       <VehicleTable />
       <ChargingStations />
     </div>

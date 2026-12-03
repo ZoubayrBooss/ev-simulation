@@ -5,8 +5,9 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DEFAULT_FILTERS, filterVehicles, SOC_RANGES, VEHICLES } from "@/lib/fleet-data";
-import type { FleetFilters } from "@/lib/fleet-data";
+import type { FleetFilters, Vehicle } from "@/lib/fleet-data";
 import { cn } from "@/lib/utils";
+import { VehicleDetails } from "./vehicle-details";
 
 function FleetSelect({ label, value, onChange, options }: {
   label: string; value: string; onChange: (value: string) => void; options: { id: string; label: string }[];
@@ -24,6 +25,7 @@ function FleetSelect({ label, value, onChange, options }: {
 
 export function VehicleTable() {
   const [filters, setFilters] = useState<FleetFilters>(DEFAULT_FILTERS);
+  const [selected, setSelected] = useState<Vehicle | null>(null);
   const vehicles = filterVehicles(VEHICLES, filters);
   const active = Object.keys(DEFAULT_FILTERS).some((key) => filters[key as keyof FleetFilters] !== DEFAULT_FILTERS[key as keyof FleetFilters]);
   const update = (key: keyof FleetFilters, value: string) => setFilters((previous) => ({ ...previous, [key]: value }));
@@ -50,22 +52,22 @@ export function VehicleTable() {
           </TableRow></TableHeader>
           <TableBody>
             {vehicles.map((v) => (
-              <TableRow key={v.id}>
-                <TableCell className="font-mono font-medium text-primary">{v.id}</TableCell>
-                <TableCell className="font-mono tabular-nums">{v.batteryKwh}</TableCell>
+              <TableRow key={v.id} onClick={() => setSelected(v)} className="cursor-pointer" data-state={selected?.id === v.id ? "selected" : undefined}>
+                <TableCell className="font-mono font-medium text-primary"><Button variant="link" size="sm" className="h-auto p-0 font-mono text-xs" aria-label={`View ${v.id} details`} onClick={(event) => { event.stopPropagation(); setSelected(v); }}>{v.id}</Button></TableCell>
+                <TableCell className="font-mono tabular-nums">{v.batteryCapacity}</TableCell>
                 <TableCell>
                   <div className="flex w-28 items-center gap-2">
-                    <div role="meter" aria-label={`${v.id} state of charge`} aria-valuenow={v.soc} aria-valuemin={0} aria-valuemax={100} className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                      <span className={cn("h-full", v.soc < 30 ? "bg-warning" : v.soc >= 80 ? "bg-renewable" : "bg-teal")} style={{ flexBasis: `${v.soc}%` }} />
+                    <div role="meter" aria-label={`${v.id} state of charge`} aria-valuenow={v.currentSOC} aria-valuemin={0} aria-valuemax={100} className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                      <span className={cn("h-full", v.currentSOC < 30 ? "bg-warning" : v.currentSOC >= 80 ? "bg-renewable" : "bg-teal")} style={{ flexBasis: `${v.currentSOC}%` }} />
                     </div>
-                    <span className="w-8 text-right font-mono">{v.soc}%</span>
+                    <span className="w-8 text-right font-mono">{v.currentSOC}%</span>
                   </div>
                 </TableCell>
-                <TableCell className="font-mono">{v.targetSoc}%</TableCell>
-                <TableCell className="font-mono">{v.maxChargingKw}</TableCell>
-                <TableCell><span className={cn("flex items-center gap-1.5", v.stationId ? "text-renewable" : "text-muted-foreground")}><span className={cn("size-1.5 rounded-full", v.stationId ? "bg-renewable" : "bg-muted-foreground")} />{v.stationId ? "Connected" : "Disconnected"}</span>{v.stationId && <span className="ml-3 font-mono text-[10px] text-muted-foreground">{v.stationId}</span>}</TableCell>
-                <TableCell className="font-mono">{v.departure}</TableCell>
-                <TableCell><span className={cn("inline-flex items-center gap-1 rounded border px-1.5 py-0.5", v.charging ? "border-primary/30 bg-primary/10 text-primary" : "border-border text-muted-foreground")}>{v.charging ? <Zap className="size-3" /> : <Pause className="size-3" />}{v.charging ? "Charging" : "Idle"}</span></TableCell>
+                <TableCell className="font-mono">{v.targetSOC}%</TableCell>
+                <TableCell className="font-mono">{v.maxChargingPower}</TableCell>
+                <TableCell><span className={cn("flex items-center gap-1.5", v.connected ? "text-renewable" : "text-muted-foreground")}><span className={cn("size-1.5 rounded-full", v.connected ? "bg-renewable" : "bg-muted-foreground")} />{v.connected ? "Connected" : "Disconnected"}</span>{v.connected && <span className="ml-3 font-mono text-[10px] text-muted-foreground">{v.stationId}</span>}</TableCell>
+                <TableCell className="font-mono">{v.departureTime}</TableCell>
+                <TableCell><span className={cn("inline-flex items-center gap-1 rounded border px-1.5 py-0.5", v.chargingStatus === "charging" ? "border-primary/30 bg-primary/10 text-primary" : "border-border text-muted-foreground")}>{v.chargingStatus === "charging" ? <Zap className="size-3" /> : <Pause className="size-3" />}{v.chargingStatus === "charging" ? "Charging" : "Idle"}</span></TableCell>
               </TableRow>
             ))}
             {vehicles.length === 0 && <TableRow><TableCell colSpan={8} className="h-32 text-center"><p className="font-medium">No matching vehicles</p><p className="mt-1 text-muted-foreground">No vehicles match the selected ID and filters.</p><Button variant="link" size="sm" onClick={() => setFilters(DEFAULT_FILTERS)}>Reset filters</Button></TableCell></TableRow>}
@@ -73,6 +75,7 @@ export function VehicleTable() {
         </Table>
       </div>
       <p className="mt-2 text-[11px] text-muted-foreground">Max power is the vehicle limit, not its current draw. Filters affect the table only; fleet totals and station occupancy remain unchanged.</p>
+      <VehicleDetails vehicle={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

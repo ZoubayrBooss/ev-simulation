@@ -34,3 +34,5 @@ use the editor.
 - Keep illustrative datasets separate from presentation components so validated simulation outputs can replace them without changing the layout.
 - Use Recharts for demand plots and a browser-safe vector schematic for the energy topology; this keeps the dashboard lightweight and SSR-compatible.
 - Derive fleet KPIs and station occupancy from the same static snapshot, and apply table filters with pure functions; this prevents contradictory totals and keeps filter rules testable.
+- Use the canonical vehicle model with kWh/kW, percentage SOC, ratio efficiencies and local HH:mm schedules throughout the fleet; this keeps engine inputs independent of display naming.
+- Keep demonstration charging history in the analytics module, ending at the fleet snapshot and deriving headroom from rated capacity; this avoids implying forecasts or optimisation results.
