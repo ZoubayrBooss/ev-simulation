@@ -3,11 +3,13 @@ import { STATIONS, VEHICLES, stationMetrics } from "@/lib/fleet-data";
 import { cn } from "@/lib/utils";
 
 export function ChargingStations() {
+  const totalConnectors = STATIONS.reduce((sum, station) => sum + station.connectors, 0);
+  const occupiedConnectors = STATIONS.reduce((sum, station) => sum + stationMetrics(station, VEHICLES).occupied, 0);
   return (
     <section>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div><h2 className="text-sm font-semibold">Charging infrastructure</h2><p className="mt-0.5 text-xs text-muted-foreground">4 stations · 16 connectors · Occupancy includes connected idle vehicles</p></div>
-        <span className="font-mono text-[11px] text-muted-foreground">8 occupied / 8 available</span>
+        <div><h2 className="text-sm font-semibold">Charging infrastructure</h2><p className="mt-0.5 text-xs text-muted-foreground">{STATIONS.length} stations · {totalConnectors} connectors · Occupancy includes connected idle vehicles</p></div>
+        <span className="font-mono text-[11px] text-muted-foreground">{occupiedConnectors} occupied / {totalConnectors - occupiedConnectors} available</span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {STATIONS.map((s) => {

@@ -33,3 +33,4 @@ use the editor.
 - Keep the shared navigation shell in the root route, with one typed leaf route per workspace; each page must be independently navigable.
 - Keep illustrative datasets separate from presentation components so validated simulation outputs can replace them without changing the layout.
 - Use Recharts for demand plots and a browser-safe vector schematic for the energy topology; this keeps the dashboard lightweight and SSR-compatible.
+- Derive fleet KPIs and station occupancy from the same static snapshot, and apply table filters with pure functions; this prevents contradictory totals and keeps filter rules testable.

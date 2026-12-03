@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/layout/page-section";
+import { PlaceholderBadge } from "@/components/layout/page-section";
+import { FleetKpis } from "@/components/fleet/fleet-kpis";
+import { VehicleTable } from "@/components/fleet/vehicle-table";
+import { ChargingStations } from "@/components/fleet/charging-stations";
 
 export const Route = createFileRoute("/ev-charging")({
   head: () => ({
@@ -8,9 +11,28 @@ export const Route = createFileRoute("/ev-charging")({
       { name: "description", content: "Electric vehicle fleet composition, battery parameters and charging infrastructure." },
       { property: "og:title", content: "EV Charging — EV Grid Intelligence" },
       { property: "og:description", content: "Electric vehicle fleet composition, battery parameters and charging infrastructure." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => (
-    <PlaceholderPage eyebrow="Fleet & infrastructure" title="EV fleet and charging" description="Electric vehicle fleet composition, battery parameters and charging infrastructure." modules={[{ name: "Fleet composition", detail: "Vehicle classes, battery capacities and efficiency parameters." }, { name: "Charging stations", detail: "AC/DC charger ratings, bidirectional capability and availability." }, { name: "Arrival & departure profiles", detail: "Plug-in time distributions and required state of charge at departure." }]} />
-  ),
+  component: FleetDashboard,
 });
+
+function FleetDashboard() {
+  return (
+    <div className="mx-auto max-w-7xl space-y-6 p-4 md:p-6">
+      <section className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-wider text-primary">Fleet & infrastructure</p>
+          <h2 className="mt-1 text-xl font-semibold">EV fleet and charging</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Vehicle readiness, charging activity and infrastructure availability.</p>
+        </div>
+        <PlaceholderBadge label="Simulated demo data" />
+      </section>
+      <p className="border-l-2 border-warning/50 pl-3 text-xs text-muted-foreground">Static demonstration snapshot · Not measured telemetry or validated simulation output. Available power means unused station-rated capacity, not a vehicle charging allocation.</p>
+      <FleetKpis />
+      <VehicleTable />
+      <ChargingStations />
+    </div>
+  );
+}
