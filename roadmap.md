@@ -12,7 +12,7 @@
 - [x] Display station connectors and occupancy.
 - [x] Test filter logic, data consistency and desktop/mobile flows.
 - [x] Confirm remaining station requirements.
-- [ ] Complete station power capacity, consumption and operational status.
-- [ ] Add fleet SOC distribution and demonstration charging-power timeline.
-- [ ] Adopt simulation-ready vehicle fields and selectable vehicle detail panel.
-- [ ] Verify selection, charts, filters and data rules across screen sizes.
+- [x] Complete station power capacity, consumption and operational status.
+- [x] Add fleet SOC distribution and demonstration charging-power timeline.
+- [x] Adopt simulation-ready vehicle fields and selectable vehicle detail panel.
+- [x] Verify selection, charts, filters and data rules across screen sizes.
