@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppHeader } from "@/components/layout/app-header";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { SimulationProvider } from "@/lib/simulation/context";
 
 function NotFoundComponent() {
   return (
@@ -125,17 +126,19 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SidebarProvider>
-        <AppSidebar />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <AppHeader />
-          <main className="flex-1"><Outlet /></main>
-          <footer className="mx-4 flex flex-wrap items-center justify-between gap-2 border-t py-4 font-mono text-[10px] text-muted-foreground md:mx-6">
-            <span>EV GRID INTELLIGENCE <span className="mx-2 text-border">/</span> RESEARCH & EDUCATION</span>
-            <span>Interface prototype · No simulation engine connected</span>
-          </footer>
-        </div>
-      </SidebarProvider>
+      <SimulationProvider>
+        <SidebarProvider>
+          <AppSidebar />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <AppHeader />
+            <main className="flex-1"><Outlet /></main>
+            <footer className="mx-4 flex flex-wrap items-center justify-between gap-2 border-t py-4 font-mono text-[10px] text-muted-foreground md:mx-6">
+              <span>EV GRID INTELLIGENCE <span className="mx-2 text-border">/</span> RESEARCH & EDUCATION</span>
+              <span>24h / 15-min deterministic simulation · Simulated data</span>
+            </footer>
+          </div>
+        </SidebarProvider>
+      </SimulationProvider>
     </QueryClientProvider>
   );
 }
