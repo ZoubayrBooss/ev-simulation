@@ -24,3 +24,9 @@
 - [x] Build Comparison dashboard with toggleable grid demand chart, SOC chart, V2G/renewable chart, KPI cards, and data-driven summary.
 - [x] Complete About page with objectives, methodology, mathematical formulation, and simulated-data notice.
 - [x] Verify simulation engine tests, typecheck, and live pages.
+
+# Grid Analysis
+
+- [x] Implement net-load, curtailment, headroom, and ramp-rate calculations connected to the active simulation.
+- [x] Build Grid Analysis workspace with strategy selector, KPIs, duck-curve chart, renewable curtailment chart, and ramp-rate chart.
+- [x] Verify grid-analysis unit tests, build status, and live rendering.
