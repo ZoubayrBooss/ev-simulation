@@ -79,17 +79,17 @@ export function ComparisonCharts({ output }: { output: SimulationOutput }) {
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-              <XAxis dataKey="timeLabel" interval={11} tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} />
-              <YAxis tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} unit=" kW" width={56} />
-              <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", fontSize: "11px" }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <XAxis dataKey="timeLabel" interval={11} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} />
+              <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} unit=" kW" width={56} />
+              <Tooltip contentStyle={{ backgroundColor: "var(--card)", borderColor: "var(--border)", fontSize: "11px" }} />
               {visible.capacity && (
-                <ReferenceLine y={output.config.maxGridCapacityKw} stroke="hsl(var(--warning))" strokeDasharray="5 4" />
+                <ReferenceLine y={output.config.maxGridCapacityKw} stroke="var(--warning)" strokeDasharray="5 4" />
               )}
-              {visible.base && <Line type="monotone" dataKey="base" name="Base demand (kW)" stroke="hsl(var(--muted-foreground))" strokeDasharray="3 3" dot={false} strokeWidth={1.5} />}
-              {visible.uncontrolled && <Line type="monotone" dataKey="uncontrolled" name="Uncontrolled (kW)" stroke="hsl(var(--destructive))" dot={false} strokeWidth={2} />}
-              {visible.v1g && <Line type="monotone" dataKey="v1g" name="V1G (kW)" stroke="hsl(var(--teal))" dot={false} strokeWidth={2} />}
-              {visible.v2g && <Line type="monotone" dataKey="v2g" name="V2G (kW)" stroke="hsl(var(--primary))" dot={false} strokeWidth={2} />}
+              {visible.base && <Line type="monotone" dataKey="base" name="Base demand (kW)" stroke="var(--muted-foreground)" strokeDasharray="3 3" dot={false} strokeWidth={1.5} isAnimationActive={false} />}
+              {visible.uncontrolled && <Line type="monotone" dataKey="uncontrolled" name="Uncontrolled (kW)" stroke="var(--destructive)" dot={false} strokeWidth={2} isAnimationActive={false} />}
+              {visible.v1g && <Line type="monotone" dataKey="v1g" name="V1G (kW)" stroke="var(--teal)" dot={false} strokeWidth={2} isAnimationActive={false} />}
+              {visible.v2g && <Line type="monotone" dataKey="v2g" name="V2G (kW)" stroke="var(--primary)" dot={false} strokeWidth={2} isAnimationActive={false} />}
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -104,13 +104,13 @@ export function ComparisonCharts({ output }: { output: SimulationOutput }) {
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="timeLabel" interval={15} tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} unit="%" width={44} />
-                <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", fontSize: "11px" }} />
-                <Line type="monotone" dataKey="socUnc" name="Uncontrolled (%)" stroke="hsl(var(--destructive))" dot={false} strokeWidth={1.75} />
-                <Line type="monotone" dataKey="socV1g" name="V1G (%)" stroke="hsl(var(--teal))" dot={false} strokeWidth={1.75} />
-                <Line type="monotone" dataKey="socV2g" name="V2G (%)" stroke="hsl(var(--primary))" dot={false} strokeWidth={2} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                <XAxis dataKey="timeLabel" interval={15} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} unit="%" width={44} />
+                <Tooltip contentStyle={{ backgroundColor: "var(--card)", borderColor: "var(--border)", fontSize: "11px" }} />
+                <Line type="monotone" dataKey="socUnc" name="Uncontrolled (%)" stroke="var(--destructive)" dot={false} strokeWidth={1.75} isAnimationActive={false} />
+                <Line type="monotone" dataKey="socV1g" name="V1G (%)" stroke="var(--teal)" dot={false} strokeWidth={1.75} isAnimationActive={false} />
+                <Line type="monotone" dataKey="socV2g" name="V2G (%)" stroke="var(--primary)" dot={false} strokeWidth={2} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -124,13 +124,13 @@ export function ComparisonCharts({ output }: { output: SimulationOutput }) {
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="timeLabel" interval={15} tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} />
-                <YAxis tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} unit=" kW" width={54} />
-                <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", fontSize: "11px" }} />
-                <Line type="monotone" dataKey="renewable" name="Renewables (kW)" stroke="hsl(var(--renewable))" dot={false} strokeWidth={1.75} />
-                <Line type="monotone" dataKey="v2gCharge" name="EV Charging (kW)" stroke="hsl(var(--teal))" dot={false} strokeWidth={1.75} />
-                <Line type="monotone" dataKey="v2gDischarge" name="EV Discharging (kW)" stroke="hsl(var(--warning))" dot={false} strokeWidth={2} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                <XAxis dataKey="timeLabel" interval={15} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} />
+                <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} unit=" kW" width={54} />
+                <Tooltip contentStyle={{ backgroundColor: "var(--card)", borderColor: "var(--border)", fontSize: "11px" }} />
+                <Line type="monotone" dataKey="renewable" name="Renewables (kW)" stroke="var(--renewable)" dot={false} strokeWidth={1.75} isAnimationActive={false} />
+                <Line type="monotone" dataKey="v2gCharge" name="EV Charging (kW)" stroke="var(--teal)" dot={false} strokeWidth={1.75} isAnimationActive={false} />
+                <Line type="monotone" dataKey="v2gDischarge" name="EV Discharging (kW)" stroke="var(--warning)" dot={false} strokeWidth={2} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

@@ -49,22 +49,22 @@ export function StrategyResults({
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={result.steps} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-              <XAxis dataKey="timeLabel" interval={11} tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} />
-              <YAxis tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} unit=" kW" width={54} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <XAxis dataKey="timeLabel" interval={11} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} />
+              <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} unit=" kW" width={54} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "hsl(var(--card))",
-                  borderColor: "hsl(var(--border))",
+                  backgroundColor: "var(--card)",
+                  borderColor: "var(--border)",
                   fontSize: "11px",
                 }}
               />
-              <ReferenceLine y={maxGridCapacityKw} stroke="hsl(var(--destructive))" strokeDasharray="4 4" />
-              <ReferenceLine x={selectedTimeLabel} stroke="hsl(var(--foreground))" strokeOpacity={0.35} />
-              <Line type="monotone" dataKey="gridPowerKw" name="Grid demand (kW)" stroke="hsl(var(--primary))" dot={false} strokeWidth={2} />
-              <Line type="monotone" dataKey="renewableKw" name="Renewable (kW)" stroke="hsl(var(--renewable))" dot={false} strokeWidth={1.5} />
-              <Line type="monotone" dataKey="evChargeKw" name="EV Charge (kW)" stroke="hsl(var(--teal))" dot={false} strokeWidth={1.5} />
-              <Line type="monotone" dataKey="evDischargeKw" name="V2G Export (kW)" stroke="hsl(var(--warning))" dot={false} strokeWidth={1.5} />
+              <ReferenceLine y={maxGridCapacityKw} stroke="var(--destructive)" strokeDasharray="4 4" />
+              <ReferenceLine x={selectedTimeLabel} stroke="var(--foreground)" strokeOpacity={0.35} />
+              <Line type="monotone" dataKey="gridPowerKw" name="Grid demand (kW)" stroke="var(--primary)" dot={false} strokeWidth={2} isAnimationActive={false} />
+              <Line type="monotone" dataKey="renewableKw" name="Renewable (kW)" stroke="var(--renewable)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
+              <Line type="monotone" dataKey="evChargeKw" name="EV Charge (kW)" stroke="var(--teal)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
+              <Line type="monotone" dataKey="evDischargeKw" name="V2G Export (kW)" stroke="var(--warning)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>
