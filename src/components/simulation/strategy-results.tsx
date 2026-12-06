@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import type { StrategyResult } from "@/lib/simulation/types";
 
-function MetricRow({ label, value, tone }: { label: string; value: string; tone?: string }) {
+function MetricRow({ label, value, tone }: { label: string; value: string; tone?: string | undefined }) {
   return (
     <div className="flex items-baseline justify-between gap-2 border-b border-border/50 py-1.5 last:border-b-0">
       <span className="text-xs text-muted-foreground">{label}</span>

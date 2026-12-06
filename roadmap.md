@@ -16,3 +16,11 @@
 - [x] Add fleet SOC distribution and demonstration charging-power timeline.
 - [x] Adopt simulation-ready vehicle fields and selectable vehicle detail panel.
 - [x] Verify selection, charts, filters and data rules across screen sizes.
+
+# Simulation, Comparison & About
+
+- [x] Wire shared 15-minute deterministic simulation context (Uncontrolled, V1G, V2G).
+- [x] Build Simulation workspace with configuration panel, strategy selector, time-step inspector, live energy flow, and results.
+- [x] Build Comparison dashboard with toggleable grid demand chart, SOC chart, V2G/renewable chart, KPI cards, and data-driven summary.
+- [x] Complete About page with objectives, methodology, mathematical formulation, and simulated-data notice.
+- [x] Verify simulation engine tests, typecheck, and live pages.
