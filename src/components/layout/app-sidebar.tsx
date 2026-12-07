@@ -42,7 +42,7 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="border-t border-sidebar-border group-data-[collapsible=icon]:hidden">
-        <p className="px-2 font-mono text-[10px] text-muted-foreground">Stage 1 · Interface prototype</p>
+        <p className="px-2 font-mono text-[10px] text-muted-foreground">Engineering simulation · Educational</p>
       </SidebarFooter>
     </Sidebar>
   );

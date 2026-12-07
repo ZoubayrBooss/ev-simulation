@@ -1,11 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Panel, PlaceholderBadge } from "@/components/layout/page-section";
+import { Panel } from "@/components/layout/page-section";
 import { KpiCards } from "@/components/overview/kpi-cards";
-import { EnergyFlow } from "@/components/overview/energy-flow";
+import { DynamicEnergyFlow } from "@/components/simulation/dynamic-energy-flow";
 import { DemandChart } from "@/components/overview/demand-chart";
 import { TechnologyCards } from "@/components/overview/technology-cards";
+import { useSimulation } from "@/lib/simulation/context";
+import { deriveOverview } from "@/lib/overview-data";
+
+const STRATEGIES = [{ id: "uncontrolled", name: "Uncontrolled" }, { id: "v1g", name: "V1G Smart" }, { id: "v2g", name: "V2G Bidirectional" }] as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,31 +27,41 @@ export const Route = createFileRoute("/")({
 });
 
 function Overview() {
+  const { output, selectedStrategy, setSelectedStrategy, selectedStep, setSelectedStep } = useSimulation();
+  const { result, step, batteryCapacityKwh } = useMemo(() => deriveOverview(output, selectedStrategy, selectedStep), [output, selectedStrategy, selectedStep]);
+  if (!step) return <p className="p-6 text-muted-foreground">No simulation samples available.</p>;
   return (
     <div className="mx-auto max-w-7xl space-y-5 p-4 md:p-6">
-      <section className="panel grid-bg flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
+      <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-wider text-primary">System overview</p>
-          <h2 className="mt-1 text-xl font-semibold">Electric vehicles as active grid assets</h2>
+          <h1 className="mt-1 text-2xl font-semibold">EV Grid Intelligence</h1>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            An interactive platform for studying how smart charging (V1G), bidirectional charging (V2G) and
-            vehicle-to-everything (V2X) affect grid demand, renewable utilisation and storage. All values shown
-            at this stage are illustrative placeholders.
+            Active {output.config.vehicleCount}-vehicle scenario · 24 hours · 15-minute samples.
+            Computed from synthetic inputs, not measured grid or vehicle data.
           </p>
         </div>
         <Button asChild size="lg" className="shrink-0">
           <Link to="/simulation">Open simulation workspace <ArrowRight /></Link>
         </Button>
-      </section>
+      </header>
 
-      <KpiCards />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-y py-3">
+        <div role="group" aria-label="Overview charging strategy" className="flex flex-wrap gap-1">
+          {STRATEGIES.map(({ id, name }) => <Button key={id} size="sm" variant={selectedStrategy === id ? "secondary" : "ghost"} aria-pressed={selectedStrategy === id} onClick={() => setSelectedStrategy(id)}>{name}</Button>)}
+        </div>
+        <label className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+          Snapshot <span className="font-mono text-primary">{step.timeLabel}</span>
+          <input type="range" aria-label="Overview snapshot time" min={0} max={result.steps.length - 1} value={selectedStep} onChange={(e) => setSelectedStep(Number(e.target.value))} className="w-36 accent-primary" />
+        </label>
+      </div>
+
+      <KpiCards step={step} batteryCapacityKwh={batteryCapacityKwh} vehicleCount={output.config.vehicleCount} />
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <Panel title="Energy flow topology" subtitle="Conceptual power paths between system components" action={<PlaceholderBadge label="Schematic" />}>
-          <EnergyFlow />
-        </Panel>
-        <Panel title="24-hour electricity demand" subtitle="Baseline load vs. uncontrolled EV charging (stacked)" action={<PlaceholderBadge />}>
-          <DemandChart />
+        <DynamicEnergyFlow step={step} strategy={selectedStrategy} />
+        <Panel title="24-hour electricity demand" subtitle={`Active strategy · Feeder capacity ${output.config.maxGridCapacityKw} kW (dashed red line)`}>
+          <DemandChart steps={result.steps} capacityKw={output.config.maxGridCapacityKw} selectedTime={step.timeLabel} />
         </Panel>
       </div>
 

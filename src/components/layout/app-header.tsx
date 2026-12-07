@@ -16,8 +16,8 @@ export function AppHeader() {
       </div>
       <div className="ml-auto flex items-center gap-2 rounded border px-2 py-1 font-mono text-[11px] text-muted-foreground">
         <span className="size-1.5 rounded-full bg-renewable" />
-        <span className="hidden sm:inline">System nominal · placeholder data</span>
-        <span className="sm:hidden">Nominal</span>
+        <span className="hidden sm:inline">Educational model · Synthetic data</span>
+        <span className="sm:hidden">Synthetic data</span>
       </div>
     </header>
   );

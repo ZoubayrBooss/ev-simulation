@@ -30,3 +30,10 @@
 - [x] Implement net-load, curtailment, headroom, and ramp-rate calculations connected to the active simulation.
 - [x] Build Grid Analysis workspace with strategy selector, KPIs, duck-curve chart, renewable curtailment chart, and ramp-rate chart.
 - [x] Verify grid-analysis unit tests, build status, and live rendering.
+
+# Platform completion
+
+- [x] Update outdated prototype labels while preserving synthetic-data notices.
+- [ ] Connect Overview KPIs, demand chart, and energy flow to the executed simulation.
+- [ ] Complete Technology Guide with technical explanations, diagrams, comparison, and references.
+- [ ] Verify simulation updates, guide interactions, and desktop/mobile layouts.
