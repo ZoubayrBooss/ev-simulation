@@ -5,6 +5,7 @@ import { useSimulation } from "@/lib/simulation/context";
 import type { StrategyId } from "@/lib/simulation/types";
 import { computeGridAnalysis } from "@/lib/grid-analysis";
 import { GridAnalysisCharts } from "@/components/grid-analysis/grid-charts";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/grid-analysis")({
   head: () => ({
@@ -51,34 +52,37 @@ function GridAnalysisPage() {
           <p className="font-mono text-[11px] uppercase tracking-wider text-primary">Grid analysis · Simulated profiles</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Demand, Renewables &amp; Net Load</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Inspect the 24-hour duck curve, renewable curtailment, feeder headroom, and ramp rates derived from the active {output.config.vehicleCount}-vehicle simulation.
+            Synthetic 24-hour feeder profiles · {output.config.vehicleCount} vehicles · 15-minute resolution · Start {output.config.startTime}. Not measured grid data.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded border bg-card p-0.5" role="group" aria-label="Select EV strategy overlay">
+          <div className="inline-flex flex-wrap rounded border bg-card p-0.5" role="group" aria-label="Select EV strategy overlay">
             {STRATEGY_OPTIONS.map((opt) => {
               const active = selectedStrategy === opt.id;
               return (
-                <button
+                <Button
                   key={opt.id}
                   type="button"
+                  size="sm"
+                  variant="ghost"
+                  aria-pressed={active}
                   onClick={() => setSelectedStrategy(opt.id)}
                   className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
                     active ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {opt.label}
-                </button>
+                </Button>
               );
             })}
           </div>
-          <Link
+          <Button asChild size="sm" variant="outline"><Link
             to="/simulation"
             className="inline-flex items-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20"
           >
             <SlidersHorizontal className="size-3.5" />
             Edit parameters
-          </Link>
+          </Link></Button>
         </div>
       </header>
 
@@ -86,7 +90,7 @@ function GridAnalysisPage() {
         <div className="rounded-md border bg-card p-3.5">
           <div className="text-[11px] text-muted-foreground">Peak net load (no EV)</div>
           <div className="mt-1 font-mono text-xl font-semibold">{summary.peakNetLoadNoEvKw} kW</div>
-          <div className="mt-0.5 text-[11px] text-muted-foreground">Midday valley: {summary.minNetLoadNoEvKw} kW</div>
+          <div className="mt-0.5 text-[11px] text-muted-foreground">Minimum net load: {summary.minNetLoadNoEvKw} kW</div>
         </div>
         <div className="rounded-md border bg-card p-3.5">
           <div className="text-[11px] text-muted-foreground">Total renewable energy</div>

@@ -36,3 +36,4 @@ use the editor.
 - Derive fleet KPIs and station occupancy from the same static snapshot, and apply table filters with pure functions; this prevents contradictory totals and keeps filter rules testable.
 - Use the canonical vehicle model with kWh/kW, percentage SOC, ratio efficiencies and local HH:mm schedules throughout the fleet; this keeps engine inputs independent of display naming.
 - Keep demonstration charging history in the analytics module, ending at the fleet snapshot and deriving headroom from rated capacity; this avoids implying forecasts or optimisation results.
+- Derive Grid Analysis in a pure module from executed simulation outputs, with ramps in kW/h and energy integrated at the simulation interval; this keeps charts and totals consistent with the active scenario.

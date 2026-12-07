@@ -67,14 +67,15 @@ export function computeGridAnalysis(
   let violationSteps = 0;
 
   for (let i = 0; i < result.steps.length; i++) {
-    const s = result.steps[i]!;
-    const prev = i > 0 ? result.steps[i - 1]! : s;
+    const s = result.steps[i];
+    if (!s) continue;
+    const prev = result.steps[i - 1] ?? s;
 
     const netLoadNoEvKw = round1(s.baseDemandKw - s.renewableKw);
     const prevNetLoadNoEvKw = prev.baseDemandKw - prev.renewableKw;
 
     // Ramp rate in kW/h across the 15-minute step (delta kW / 0.25 h)
-    const netLoadRampKwPerH = i === 0 ? 0 : round1((netLoadNoEvKw - prevNetLoadNoEvKw) / DT_HOURS);
+    const netLoadRampKwPerH = i === 0 ? 0 : round1(((s.baseDemandKw - s.renewableKw) - prevNetLoadNoEvKw) / DT_HOURS);
     const gridLoadRampKwPerH = i === 0 ? 0 : round1((s.gridPowerKw - prev.gridPowerKw) / DT_HOURS);
     const feederHeadroomKw = round1(maxGridCapacityKw - s.gridPowerKw);
 

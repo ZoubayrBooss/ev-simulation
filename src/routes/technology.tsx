@@ -8,6 +8,8 @@ export const Route = createFileRoute("/technology")({
       { name: "description", content: "Educational explanations of V1G smart charging, V2G bidirectional charging and V2X applications." },
       { property: "og:title", content: "Technology Guide — EV Grid Intelligence" },
       { property: "og:description", content: "Educational explanations of V1G smart charging, V2G bidirectional charging and V2X applications." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

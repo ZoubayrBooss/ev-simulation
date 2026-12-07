@@ -14,6 +14,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Engineering dashboard exploring how V1G, V2G and V2X electric vehicle charging interacts with the electrical grid." },
       { property: "og:title", content: "Overview — EV Grid Intelligence" },
       { property: "og:description", content: "Engineering dashboard exploring EV–grid interaction through V1G, V2G and V2X." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Overview,

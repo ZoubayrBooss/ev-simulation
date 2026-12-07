@@ -51,7 +51,7 @@ export function GridAnalysisCharts({
                 axisLine={{ stroke: "var(--border)" }}
                 tickLine={false}
               />
-              <YAxis unit=" kW" tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis domain={[(min: number) => Math.min(0, min), (max: number) => Math.max(max, maxGridCapacityKw) * 1.08]} unit=" kW" tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--foreground)" }} />
               <Legend iconType="plainline" wrapperStyle={{ fontSize: 11 }} />
               <ReferenceLine
@@ -97,7 +97,7 @@ export function GridAnalysisCharts({
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel
           title="Renewable generation & curtailment"
-          subtitle="Available solar/wind output, EV-absorbed renewable power, and curtailed surplus"
+          subtitle="Available solar/wind generation and modelled curtailed surplus"
         >
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -154,7 +154,7 @@ export function GridAnalysisCharts({
 
         <Panel
           title="Net-load ramp rate (kW/h)"
-          subtitle="15-minute rate of change highlighting evening solar drop and EV strategy smoothing"
+          subtitle="Change between consecutive 15-minute samples; positive values indicate rising demand"
         >
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -167,7 +167,7 @@ export function GridAnalysisCharts({
                   axisLine={{ stroke: "var(--border)" }}
                   tickLine={false}
                 />
-                <YAxis unit=" kW/h" tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis width={56} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--foreground)" }} />
                 <Legend iconType="square" wrapperStyle={{ fontSize: 11 }} />
                 <ReferenceLine y={0} stroke="var(--border)" />
