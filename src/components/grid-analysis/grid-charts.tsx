@@ -51,7 +51,7 @@ export function GridAnalysisCharts({
                 axisLine={{ stroke: "var(--border)" }}
                 tickLine={false}
               />
-              <YAxis domain={[(min: number) => Math.min(0, min), (max: number) => Math.max(max, maxGridCapacityKw) * 1.08]} unit=" kW" tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis width={68} domain={[(min: number) => Math.floor(Math.min(0, min)), (max: number) => Math.ceil(Math.max(max, maxGridCapacityKw) * 1.08)]} tickFormatter={(value: number) => `${Math.round(value)}`} unit=" kW" tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--foreground)" }} />
               <Legend iconType="plainline" wrapperStyle={{ fontSize: 11 }} />
               <ReferenceLine
