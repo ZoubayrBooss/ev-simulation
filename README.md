@@ -41,10 +41,8 @@ For each vehicle $i$ at 15-minute time-step $t$ ($\Delta t = 0.25\,\text{h}$):
 $$\text{SOC}_{i}(t) = \text{SOC}_{i}(t-1) + \frac{P_{\text{ch}, i}(t) \cdot \eta_{\text{ch}} - \frac{P_{\text{dis}, i}(t)}{\eta_{\text{dis}}}}{C_{\text{bat}, i}} \cdot \Delta t$$
 
 Subject to:
-$$\begin{aligned}
-\text{SOC}_{\min} &\le \text{SOC}_{i}(t) \le \text{SOC}_{\max} \\
-\text{SOC}_{i}(t_{\text{dep}, i}) &\ge \text{SOC}_{\text{target}, i}
-\end{aligned}$$
+$$\text{SOC}_{\min} \le \text{SOC}_{i}(t) \le \text{SOC}_{\max}, \quad \text{SOC}_{i}(t_{\text{dep}, i}) \ge \text{SOC}_{\text{target}, i}$$
+
 
 ### 2. Feeder Headroom
 $$P_{\text{total}}(t) = P_{\text{building}}(t) + P_{\text{fleet, net}}(t) - P_{\text{solar}}(t)$$
