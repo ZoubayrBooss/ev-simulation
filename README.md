@@ -1,9 +1,10 @@
 # EV Grid Intelligence
 
-> An interactive engineering simulation platform modeling electric vehicle fleet charging strategies (Uncontrolled, V1G, and V2G), local renewable generation, and distribution feeder constraints in 15-minute intervals.
+An interactive engineering simulation platform modeling electric vehicle fleet charging strategies (Uncontrolled, V1G, and V2G), local renewable generation, and distribution feeder constraints in 15-minute intervals.
 
 
 Website link : https://ev-simul.lovable.app/
+
 <img width="1880" height="876" alt="image" src="https://github.com/user-attachments/assets/7b0ab76b-36ee-4203-9cfa-06cb203ba549" />
 
 ---
@@ -40,7 +41,10 @@ For each vehicle $i$ at 15-minute time-step $t$ ($\Delta t = 0.25\,\text{h}$):
 $$\text{SOC}_{i}(t) = \text{SOC}_{i}(t-1) + \frac{P_{\text{ch}, i}(t) \cdot \eta_{\text{ch}} - \frac{P_{\text{dis}, i}(t)}{\eta_{\text{dis}}}}{C_{\text{bat}, i}} \cdot \Delta t$$
 
 Subject to:
-$$\text{SOC}_{\min} \le \text{SOC}_{i}(t) \le \text{SOC}_{\max} \text{SOC}_{i}(t_{\text{dep}, i}) \ge \text{SOC}_{\text{target}, i}$$
+$$\begin{aligned}
+\text{SOC}_{\min} &\le \text{SOC}_{i}(t) \le \text{SOC}_{\max} \\
+\text{SOC}_{i}(t_{\text{dep}, i}) &\ge \text{SOC}_{\text{target}, i}
+\end{aligned}$$
 
 ### 2. Feeder Headroom
 $$P_{\text{total}}(t) = P_{\text{building}}(t) + P_{\text{fleet, net}}(t) - P_{\text{solar}}(t)$$
